@@ -1,5 +1,13 @@
 import { pgTable, text, timestamp, boolean, uuid } from 'drizzle-orm/pg-core';
 
+export const admins = pgTable('admins', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  name: text('name').notNull(),
+  phone: text('phone').unique().notNull(),
+  passwordHash: text('password_hash').notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
+
 export const systemPrompts = pgTable('system_prompts', {
   id: uuid('id').defaultRandom().primaryKey(),
   content: text('content').notNull(),
